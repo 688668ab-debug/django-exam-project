@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Добавить студента</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<label>Имя</label>
+
+<input type="text" name="full_name">
+
+<br><br>
+
+<label>Возраст</label>
+
+<input type="number" name="age">
+
+<br><br>
+
+<label>Группа</label>
+
+<select name="group">
+
+{% for group in groups %}
+
+<option value="{{ group.id }}">
+
+{{ group.name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Фото</label>
+
+<input type="file" name="avatar">
+
+<br><br>
+
+<button>Сохранить</button>
+
+</form>
+
+{% endblock %}

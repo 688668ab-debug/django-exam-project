@@ -1,0 +1,255 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f3ff, #ecfeff);
+    color: #1e293b;
+}
+
+
+.navbar {
+    background: linear-gradient(90deg, #4c1d95, #0f766e);
+    padding: 18px 30px;
+    box-shadow: 0 4px 15px rgba(76, 29, 149, 0.25);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+}
+
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: white;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #99f6e4;
+}
+
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    animation: pageShow 0.8s ease;
+}
+
+
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+th {
+    background: #312e81;
+    color: white;
+    padding: 17px;
+}
+
+td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    transition: 0.3s;
+}
+
+
+tr {
+    transition: 0.3s;
+}
+
+tbody tr:hover {
+    background: #f0fdfa;
+    transform: scale(1.01);
+}
+
+
+td img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+td img:hover {
+    transform: scale(1.15) rotate(2deg);
+}
+
+
+td a {
+    color: #2563eb;
+    text-decoration: none;
+    margin: 0 4px;
+    transition: 0.2s;
+}
+
+td a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+}
+
+
+button {
+    background: linear-gradient(90deg, #7c3aed, #0d9488);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+}
+
+button:hover {
+    background: linear-gradient(90deg, #6d28d9, #0f766e);
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+
+ul {
+    background: white;
+    max-width: 600px;
+    padding: 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.cancel-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 24px;
+    background: linear-gradient(90deg, #7c3aed, #0d9488);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.cancel-btn:hover {
+    background: linear-gradient(90deg, #6d28d9, #0f766e);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
+}
+
+
+.action-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    margin: 3px;
+    background: linear-gradient(90deg, #7c3aed, #0d9488);
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    background: linear-gradient(90deg, #6d28d9, #0f766e);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(124, 58, 237, 0.3);
+}
+
+
+@keyframes pageShow {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes navbarDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

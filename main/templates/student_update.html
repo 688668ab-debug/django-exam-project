@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Изменить студента</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="full_name"
+value="{{ student.full_name }}">
+
+<br><br>
+
+<input
+type="number"
+name="age"
+value="{{ student.age }}">
+
+<br><br>
+
+<select name="group">
+
+{% for group in groups %}
+
+<option
+value="{{ group.id }}"
+{% if group.id == student.group.id %}
+selected
+{% endif %}
+>
+
+{{ group.name }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<input type="file" name="avatar">
+
+<br><br>
+
+<button>Обновить</button>
+
+</form>
+
+{% endblock %}

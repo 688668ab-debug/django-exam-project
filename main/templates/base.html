@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Студенты</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="{% url 'student_list' %}" class="logo">
+                🎓 Студенты
+            </a>
+
+            <div class="nav-links">
+                <a href="{% url 'student_list' %}">Все студенты</a>
+                <a href="{% url 'student_create' %}">Добавить студента</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <main class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+</html>
