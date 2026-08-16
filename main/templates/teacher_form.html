@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if teacher %}Редактировать{% else %}Добавить{% endif %} учителя{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2>{% if teacher %} Редактировать{% else %} Добавить{% endif %} учителя</h2>
+    <br>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Имя:</label>
+            <input type="text" name="first_name" class="form-control" value="{{ teacher.first_name|default:'' }}" required>
+        </div>
+        <div class="form-group">
+            <label>Фамилия:</label>
+            <input type="text" name="last_name" class="form-control" value="{{ teacher.last_name|default:'' }}" required>
+        </div>
+        <div class="form-group">
+            <label>Направление (Предмет):</label>
+            <select name="direction" class="form-control" required>
+                <option value="backend" {% if teacher and teacher.direction == 'backend' %}selected{% endif %}>Back-End</option>
+                <option value="frontend" {% if teacher and teacher.direction == 'frontend' %}selected{% endif %}>Front-End</option>
+                <option value="smm" {% if teacher and teacher.direction == 'smm' %}selected{% endif %}>SMM</option>
+            </select>
+        </div>
+        <button type="submit" class="btn">Сохранить</button>
+        <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

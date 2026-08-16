@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление учителя{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <h2>❌ Удаление учителя</h2>
+    <p style="margin: 20px 0; color: #94a3b8;">
+        Вы действительно хотите удалить <strong style="color: #fff;">{{ teacher.first_name }} {{ teacher.last_name }}</strong>?
+    </p>
+    
+    <form method="post" style="display: flex; gap: 12px; justify-content: center;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

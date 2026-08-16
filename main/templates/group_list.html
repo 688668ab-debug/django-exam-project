@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Список групп{% endblock %}
+
+{% block content %}
+<!-- Блок со статистикой -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 25px;">
+    <div class="card" style="margin-bottom: 0; text-align: center;">
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 5px;">Всего групп</p>
+        <h2 style="font-size: 32px; color: #38bdf8;">{{ total_groups }}</h2>
+    </div>
+    <div class="card" style="margin-bottom: 0; text-align: center;">
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 5px;">Учатся (в группах)</p>
+        <h2 style="font-size: 32px; color: #22c55e;">{{ studying_count }}</h2>
+    </div>
+    <div class="card" style="margin-bottom: 0; text-align: center;">
+        <p style="font-size: 14px; color: #94a3b8; margin-bottom: 5px;">Не учатся (без группы)</p>
+        <h2 style="font-size: 32px; color: #ef4444;">{{ not_studying_count }}</h2>
+    </div>
+</div>
+
+<!-- Таблица групп -->
+<div class="card">
+    <div class="header-action">
+        <h2> Список групп</h2>
+        <a href="{% url 'group_create' %}" class="btn">+ Добавить группу</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Название группы</th>
+                <th>Студентов</th>
+                <th>Преподаватель</th>
+                <th>Предмет</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for group in groups %}
+            <tr>
+                <td><strong>{{ group.title }}</strong></td>
+                <td>
+                    <span class="badge" style="background: #0284c7; color: #fff;">
+                         {{ group.student_count }} чел.
+                    </span>
+                </td>
+                <td>
+                    {% if group.teacher %}
+                        <span style="font-weight: 600; color: #ffffff;">
+                             {{ group.teacher.first_name }} {{ group.teacher.last_name }}
+                        </span>
+                    {% else %}
+                        <span style="color: #64748b;">Не назначен</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if group.teacher and group.teacher.direction %}
+                        <span class="badge">{{ group.teacher.direction }}</span>
+                    {% else %}
+                        <span style="color: #64748b;">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'group_update' group.id %}" class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;">Изменить</a>
+                    <a href="{% url 'group_delete' group.id %}" class="btn btn-danger" style="padding: 6px 12px; font-size: 13px;">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: #64748b; padding: 30px;">Групп пока нет.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

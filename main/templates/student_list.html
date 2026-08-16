@@ -1,47 +1,61 @@
 {% extends 'base.html' %}
 
+{% block title %}Список студентов{% endblock %}
+
 {% block content %}
+<div class="card">
+    <div class="header-action">
+        <h2> Список студентов</h2>
+        <a href="{% url 'student_create' %}" class="btn">+ Добавить студента</a>
+    </div>
 
-<h1>Список студентов</h1>
-
-<table border="1">
-    <tr>
-        <th>Фото</th>
-        <th>Имя</th>
-        <th>Возраст</th>
-        <th>Группа</th>
-        <th>Действия</th>
-    </tr>
-
-    {% for student in students %}
-    <tr>
-        <td>
-            {% if student.avatar %}
-                <img src="{{ student.avatar.url }}" width="80">
-            {% endif %}
-        </td>
-
-        <td>{{ student.full_name }}</td>
-        <td>{{ student.age }}</td>
-        <td>{{ student.group }}</td>
-
-        <!-- Добавлен закрывающий и открывающий тег td -->
-        <td>
-            <a href="{% url 'student_detail' student.id %}" class="action-btn">
-                Подробнее
-            </a>
-
-            <a href="{% url 'student_update' student.id %}" class="action-btn">
-                Изменить
-            </a>
-
-            <a href="{% url 'student_delete' student.id %}" class="action-btn">
-                Удалить
-            </a>
-        </td>
-    </tr>
-    {% endfor %}
-
-</table>
-
+    <table>
+        <thead>
+            <tr>
+                <th>Аватар</th>
+                <th>ФИО</th>
+                <th>Возраст</th>
+                <th>Группа</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>
+                    {% if student.avatar %}
+                        <img src="{{ student.avatar.url }}" class="avatar" alt="avatar">
+                    {% else %}
+                        <div class="avatar" style="background: #1e293b; display: flex; align-items: center; justify-content: center; color: #38bdf8; font-weight: bold;">
+                            {{ student.full_name|slice:":1" }}
+                        </div>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'student_detail' student.id %}" style="color: #ffffff; text-decoration: none; font-weight: 600;">
+                        {{ student.full_name }}
+                    </a>
+                </td>
+                <td>{{ student.age }} лет</td>
+                <td>
+                    {% if student.group %}
+                        <span class="badge">{{ student.group.title }}</span>
+                    {% else %}
+                        <span style="color: #64748b;">Без группы</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'student_detail' student.id %}" class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;">Профиль</a>
+                    <a href="{% url 'student_update' student.id %}" class="btn btn-secondary" style="padding: 6px 12px; font-size: 13px;">Изменить</a>
+                    <a href="{% url 'student_delete' student.id %}" class="btn btn-danger" style="padding: 6px 12px; font-size: 13px;">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: #64748b; padding: 30px;">Студентов пока нет.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}

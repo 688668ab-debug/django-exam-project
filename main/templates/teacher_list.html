@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Список учителей{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="header-action">
+        <h2> Список учителей</h2>
+        <a href="{% url 'teacher_create' %}" class="btn">+ Добавить учителя</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Имя и Фамилия</th>
+                <th>Направление</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for teacher in teachers %}
+            <tr>
+                <td><strong>{{ teacher.first_name }} {{ teacher.last_name }}</strong></td>
+                <td><span class="badge">{{ teacher.get_direction_display }}</span></td>
+                <td>
+                    <a href="{% url 'teacher_update' teacher.id %}" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">Изменить</a>
+                    <a href="{% url 'teacher_delete' teacher.id %}" class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;">Удалить</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align: center; color: #a3aed0;">Учителей пока нет.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,45 +1,97 @@
 {% extends 'base.html' %}
 
+{% block title %}{{ student.full_name }} — Подробно{% endblock %}
+
 {% block content %}
+<!-- Шапка профиля -->
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div style="display: flex; gap: 24px; align-items: center;">
+            {% if student.avatar %}
+                <img src="{{ student.avatar.url }}" class="avatar" style="width: 90px; height: 90px;">
+            {% else %}
+                <div class="avatar" style="width: 90px; height: 90px; background: #1e293b; display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 32px; font-weight: bold;">
+                    {{ student.full_name|slice:":1" }}
+                </div>
+            {% endif %}
 
-<h1>{{ student.full_name }}</h1>
+            <div>
+                <h2>{{ student.full_name }}</h2>
+                <p style="margin-top: 8px;">
+                    Возраст: <strong style="color: #fff;">{{ student.age }}</strong> лет
+                </p>
+                <p style="margin-top: 4px;">
+                     Группа: 
+                    {% if student.group %}
+                        <span class="badge">{{ student.group.title }}</span>
+                    {% else %}
+                        <span style="color: #64748b;">Не назначена</span>
+                    {% endif %}
+                </p>
+                {% if student.group and student.group.teacher %}
+                <p style="margin-top: 4px;">
+                     Преподаватель: <strong style="color: #fff;">{{ student.group.teacher.first_name }} {{ student.group.teacher.last_name }}</strong> 
+                    ({{ student.group.teacher.direction }})
+                </p>
+                {% endif %}
+            </div>
+        </div>
 
-{% if student.avatar %} <img src="{{ student.avatar.url }}" width="200">
-{% endif %}
+        <!-- Кнопки управления -->
+        <div style="display: flex; gap: 10px;">
+            <a href="{% url 'student_update' student.id %}" class="btn btn-secondary"> Изменить</a>
+            <a href="{% url 'student_delete' student.id %}" class="btn btn-danger"> Удалить</a>
+            <a href="{% url 'student_list' %}" class="btn btn-secondary"> Назад</a>
+        </div>
+    </div>
+</div>
 
-<p>Возраст: {{ student.age }}</p>
+<!-- Блок с оценками и формой -->
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+    <!-- Таблица оценок -->
+    <div class="card">
+        <h3 style="margin-bottom: 15px;">📊 Успеваемость (Оценки)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Предмет</th>
+                    <th>Оценка</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mark in student.marks.all %}
+                <tr>
+                    <td><strong>{{ mark.subject }}</strong></td>
+                    <td>
+                        <span class="badge" style="background: #0284c7; color: #fff;">{{ mark.mark }}</span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" style="color: #64748b; text-align: center; padding: 20px;">
+                        Оценок пока нет. Добавьте первую оценку через форму справа.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
-<p>Группа: {{ student.group }}</p>
-
-<h2>Оценки</h2>
-
-<ul>
-    {% for mark in student.marks.all %}
-        <li>
-            {{ mark.subject }} — {{ mark.mark }}
-        </li>
-    {% empty %}
-        <li>Нет оценок</li>
-    {% endfor %}
-</ul>
-
-<h2>Добавить оценку</h2>
-
-<form method="post">
-    {% csrf_token %}
-
-```
-<input type="text" name="subject" placeholder="Предмет" required>
-
-<input type="number" name="mark" placeholder="Оценка" min="1" max="5" required>
-
-<button type="submit">Добавить</button>
-```
-
-</form>
-
-<br>
-
-<a href="{% url 'student_list' %}">Назад</a>
-
+    <!-- Форма выставления оценки -->
+    <div class="card">
+        <h3 style="margin-bottom: 15px;"> Поставить оценку</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Предмет:</label>
+                <input type="text" name="subject" class="form-control" placeholder="Например: Python" required>
+            </div>
+            <div class="form-group">
+                <label>Оценка (1-100):</label>
+                <input type="number" name="mark" class="form-control" min="1" max="100" placeholder="Например: 95" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Сохранить оценку</button>
+        </form>
+    </div>
+</div>
 {% endblock %}

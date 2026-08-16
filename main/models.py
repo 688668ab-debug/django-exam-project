@@ -1,64 +1,33 @@
 from django.db import models
 
-
 class Teacher(models.Model):
-
-    DIRECTION = [
-        ('backend', 'Back-End'),
-        ('frontend', 'Front-End'),
-        ('smm', 'SMM'),
-    ]
-
-    full_name = models.CharField(max_length=100)
-    direction = models.CharField(max_length=20, choices=DIRECTION)
+    first_name = models.CharField(max_length=100)
+    last_name = models.CharField(max_length=100)
+    direction = models.CharField(max_length=100)
 
     def __str__(self):
-        return self.full_name
-
+        return f"{self.first_name} {self.last_name}"
 
 class Group(models.Model):
-
-    name = models.CharField(max_length=100)
-
-    mentor = models.ForeignKey(
-        Teacher,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='groups'
-    )
-
-    created_at = models.DateTimeField(auto_now_add=True)
+    title = models.CharField(max_length=100)
+    # При удалении учителя группа НЕ удаляется (SET_NULL)
+    teacher = models.ForeignKey(Teacher, on_delete=models.SET_NULL, null=True, blank=True, related_name='groups')
 
     def __str__(self):
-        return self.name
-
+        return self.title
 
 class Student(models.Model):
-
     full_name = models.CharField(max_length=100)
-    age = models.PositiveIntegerField()
-    avatar = models.ImageField(upload_to='students/', blank=True, null=True)
-
-    group = models.ForeignKey(
-        Group,
-        on_delete=models.CASCADE,
-        related_name='students'
-    )
+    age = models.IntegerField()
+    # При удалении группы студент НЕ удаляется (SET_NULL)
+    group = models.ForeignKey(Group, on_delete=models.SET_NULL, null=True, blank=True, related_name='students')
+    avatar = models.ImageField(upload_to='avatars/', null=True, blank=True)
 
     def __str__(self):
         return self.full_name
 
-
-class Mark(models.Model):
+class StudentMark(models.Model):
+    # При удалении студента его оценки УДАЛЯЮТСЯ (CASCADE)
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='marks')
     subject = models.CharField(max_length=100)
     mark = models.IntegerField()
-
-    student = models.ForeignKey(
-        Student,
-        on_delete=models.CASCADE,
-        related_name='marks'
-    )
-
-    def __str__(self):
-        return f"{self.subject} - {self.mark}"

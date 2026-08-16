@@ -1,54 +1,51 @@
 {% extends 'base.html' %}
 
+{% block title %}Изменить студента{% endblock %}
+
 {% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2> Изменить студента</h2>
+    <br>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>ФИО / Имя:</label>
+            <input type="text" name="full_name" value="{{ student.full_name }}" class="form-control" required>
+        </div>
 
-<h1>Изменить студента</h1>
+        <div class="form-group">
+            <label>Возраст:</label>
+            <input type="number" name="age" value="{{ student.age }}" class="form-control" required>
+        </div>
 
-<form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Группа:</label>
+            <select name="group" class="form-control">
+                <option value="">-- Без группы --</option>
+                {% for group in groups %}
+                    <option value="{{ group.id }}" {% if student.group and student.group.id == group.id %}selected{% endif %}>
+                        {{ group.title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
 
-{% csrf_token %}
+        <div class="form-group">
+            <label>Фото / Аватар:</label>
+            {% if student.avatar %}
+                <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                    <img src="{{ student.avatar.url }}" style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 1px solid #38bdf8;">
+                    <span style="font-size: 13px; color: #94a3b8;">Текущее фото</span>
+                </div>
+            {% endif %}
+            <input type="file" name="avatar" accept="image/*" class="form-control" style="padding: 6px;">
+        </div>
 
-<input
-type="text"
-name="full_name"
-value="{{ student.full_name }}">
-
-<br><br>
-
-<input
-type="number"
-name="age"
-value="{{ student.age }}">
-
-<br><br>
-
-<select name="group">
-
-{% for group in groups %}
-
-<option
-value="{{ group.id }}"
-{% if group.id == student.group.id %}
-selected
-{% endif %}
->
-
-{{ group.name }}
-
-</option>
-
-{% endfor %}
-
-</select>
-
-<br><br>
-
-<input type="file" name="avatar">
-
-<br><br>
-
-<button>Обновить</button>
-
-</form>
-
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <button type="submit" class="btn">Сохранить изменения</button>
+            <a href="{% url 'student_detail' student.id %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
 {% endblock %}

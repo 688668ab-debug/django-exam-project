@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная — Архитектура и CRUD{% endblock %}
+
+{% block content %}
+<style>
+    .section-title {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .section-title::before {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 28px;
+        background: #38bdf8;
+        border-radius: 4px;
+    }
+    .subtitle {
+        color: #94a3b8;
+        margin-top: -15px;
+        margin-bottom: 25px;
+        font-size: 15px;
+    }
+    .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+        margin-bottom: 45px;
+    }
+    .grid-5 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+    }
+    .info-card {
+        background: #151d30;
+        border: 1px solid #23304d;
+        border-radius: 16px;
+        padding: 24px;
+        transition: transform 0.2s, border-color 0.2s;
+    }
+    .info-card:hover {
+        transform: translateY(-4px);
+        border-color: #38bdf8;
+    }
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        background: #1e293b;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        color: #38bdf8;
+        margin-bottom: 18px;
+    }
+    .info-card h3 {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: #ffffff;
+    }
+    .info-card p {
+        font-size: 13px;
+        color: #94a3b8;
+        line-height: 1.5;
+    }
+</style>
+
+<!-- Раздел 1: Архитектура и Модели -->
+<h2 class="section-title">2. Архитектура и 4 Модели</h2>
+<p class="subtitle">Главное — понять цепь связей: <strong>Учитель → Группа → Студент → Оценки</strong>.</p>
+
+<div class="grid-4">
+    <div class="info-card">
+        <div class="icon-box">👨‍🏫</div>
+        <h3>1. Teacher</h3>
+        <p>Независимая модель. Преподаватель с фиксированным направлением (CHOICES).</p>
+    </div>
+    <div class="info-card">
+        <div class="icon-box">👥</div>
+        <h3>2. Group</h3>
+        <p>Группа ссылается на Учителя через ForeignKey (поле «ментор»).</p>
+    </div>
+    <div class="info-card">
+        <div class="icon-box">🎓</div>
+        <h3>3. Student</h3>
+        <p>Студент принадлежит одной группе и содержит фото профиля (ImageField).</p>
+    </div>
+    <div class="info-card">
+        <div class="icon-box">⭐</div>
+        <h3>4. StudentMark</h3>
+        <p>У одного студента может быть множество оценок (related_name="marks").</p>
+    </div>
+</div>
+
+<!-- Раздел 2: HTML Шаблоны и CRUD -->
+<h2 class="section-title">6. HTML Шаблоны и CRUD</h2>
+
+<div class="grid-5">
+    <div class="info-card">
+        <div class="icon-box">📋</div>
+        <h3>1. Read (Список)</h3>
+        <p>Таблица всех студентов со ссылками на детальную страницу и кнопками действий.</p>
+    </div>
+    <div class="info-card">
+        <div class="icon-box">🪪</div>
+        <h3>2. Read (Детальная)</h3>
+        <p>Профиль студента, аватарка, группа и список оценок из student.marks.all.</p>
+    </div>
+    <div class="info-card">
+        <div class="icon-box">👤➕</div>
+        <h3>3. Create (Форма)</h3>
+        <p>Форма создания с select для групп и подгрузкой файла аватарки.</p>
+    </div>
+    <div class="info-card">
+        <div class="icon-box">✏️</div>
+        <h3>4. Update (Редакт.)</h3>
+        <p>Форма с предустановленными значениями текущего студента.</p>
+    </div>
+    <div class="info-card">
+        <div class="icon-box">🗑️</div>
+        <h3>5. Delete (Удаление)</h3>
+        <p>Страница подтверждения удаления объекта из БД.</p>
+    </div>
+</div>
+{% endblock %}
